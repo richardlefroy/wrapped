@@ -103,20 +103,20 @@ function groupSlides() {
   const nicheRows = cat => `<div class="subjs niche">${G.niche.filter(n => n.cat === cat).map(n => `<div class="subj" data-tip="${n.c} messages across ${n.days} days · ${esc(n.top)} led the way">
       <span class="e">${n.emoji}</span><div><b>${esc(n.name)}</b><small>${esc(n.blurb)}</small></div><span class="v">${n.c}</span></div>`).join('')}</div>`;
   return [
-    S('black', `<div class="eyebrow">Friendzone · 2026</div><div class="big md" style="color:#fff">Your year in the group chat.</div>
+    S('black', `<div class="eyebrow">Friendzone · 2026</div><div class="big md" style="color:#fff">Your year in the friendzone</div>
       <p class="p" style="color:#fff">${G.people} legends. 1 year. A frankly irresponsible number of messages about the Dockers.</p><p class="small" style="color:#fff">Tap the right side to go forward, left to go back.</p>`),
     S('freo', `<div class="k">Together you sent</div>${num(G.total)}<div class="h">messages</div>
-      <p class="p">That's about <b>${Math.round(G.avgPerDay)}</b> a day, and there were still two weeks of the year left when this was made.</p>`),
+      <p class="p">That's about <b>${Math.round(G.avgPerDay)}</b> a day.</p>`),
     S('lime', `<div class="k">The chat was alive on</div><div class="big md">${G.activeDays}</div><div class="h">days</div>
-      <div class="statrow"><div class="stat"><b>${G.avgPerDay}</b><span>messages a day, on average</span></div>
+      <div class="statrow"><div class="stat"><b>${Math.round(G.avgPerDay)}</b><span>messages a day, on average</span></div>
       <div class="stat"><b>${G.streak.days} days</b><span>longest unbroken streak, from ${G.streak.start}</span></div></div>
       <p class="small">The longest it ever went quiet? Just ${G.silence.days} day. Nobody can stay away.</p>`),
     S('pink', `<div class="k">Busiest day of the year</div><div class="big sm">${G.busiestDay.date}</div>${num(G.busiestDay.count, 'big md')}<div class="h">messages in one day</div>
       <p class="p">The Semi-Final win over the Cats. ${G.longestConvo.count} messages in a single ${Math.round(G.longestConvo.mins / 60)}-hour burst from ${G.longestConvo.start}, with ${G.longestConvo.people} of you yelling at the telly.</p>`),
     S('green', `<div class="k">Game-day meltdowns ⚓️</div><div class="big">${G.gamedays.x}×</div><div class="h">busier on Freo game days</div>
-      <p class="p">${G.gamedays.games} game days averaged <b>${G.gamedays.avgGame}</b> messages, against ${G.gamedays.avgOther} on a normal day. Game days were ${G.gamedays.share}% of the whole year's chat. And we talk more when we lose (${G.gamedays.avgLoss} a day vs ${G.gamedays.avgWin} for a win).</p>
+      <p class="p">${G.gamedays.games} game days averaged <b>${G.gamedays.avgGame}</b> messages, against ${G.gamedays.avgOther} on a normal day. Game days were ${G.gamedays.share}% of the whole year's chat. And we talk more when we lose.</p>
       <div class="list">${G.gamedays.top.slice(0, 4).map(g => `<div class="li" style="font-size:15px">${esc(g.rd)} v ${esc(g.opp)}<span class="v">${fmt(g.c)}</span><span class="d">${g.res} ${g.score}</span></div>`).join('')}</div>
-      <p class="small">Loudest on game day: ${G.gamedays.loudest.slice(0, 2).map(([n, c]) => `${esc(n)} (${fmt(c)})`).join(' and ')}.</p>`),
+      <p class="small">Loudest across game days: ${G.gamedays.loudest.slice(0, 2).map(([n, c], i) => `${esc(n)} (${fmt(c)}${i ? '' : ' messages'})`).join(' and ')}</p>`),
     S('navy', `<div class="k">Peak chat o'clock</div><div class="big md">${hr(peakHour)}</div>
       <p class="p">The chat warms up at breakfast, hums all day and peaks at <b>${hr(peakHour)}</b>. It goes properly quiet between 1am and 3am. Mostly.</p>${hourChart(G.hours)}`),
     S('orange', `<div class="k">Biggest month</div><div class="big md">${MONTHS_L[peakMonth]}</div>
@@ -183,7 +183,7 @@ function personSlides(p) {
   const rk = (k, lbl) => `<span class="small">#${p.ranks[k]} of ${N} ${lbl}</span>`;
   return [
     S('black', `<div class="eyebrow">Friendzone Wrapped 2026</div><div class="big md" style="color:#fff">${esc(fn)},</div>
-      <div class="h" style="color:#fff">this was your year in the chat.</div><p class="small" style="color:#fff">Tap to start →</p>`),
+      <div class="h" style="color:#fff">this was your year in the friendzone.</div><p class="small" style="color:#fff">Tap to start →</p>`),
     S('freo', `<div class="k">You sent</div>${num(p.count)}<div class="h">messages</div>
       <p class="p">That's <b>${p.share}%</b> of the whole chat, which makes you <b>#${p.rank} of ${N}</b>.</p>`),
     S('navy', `<div class="k">Your prime time</div><div class="big md">${hr(ph)}</div>
@@ -215,14 +215,18 @@ function personSlides(p) {
       <div class="stat"><b>${p.maxRun}</b><span>your longest run of messages in a row · #${p.ranks.maxRun}</span></div>
       <div class="stat"><b>${p.leftOnRead}</b><span>questions you were left on read</span></div>
       <div class="stat"><b>${p.birthdayWishes}</b><span>birthday wishes sent${p.firstToWish ? ` (first in line ${p.firstToWish === 1 ? 'once' : p.firstToWish + ' times'})` : ''}</span></div></div>`),
+    ...(p.story && p.footy ? [S('green', `<div class="k">The story of your year</div>
+      <p class="p yr">${esc(p.story)}</p>
+      <div class="k" style="margin-top:10px">If you were an AFL player, you'd be</div>
+      <div><div class="h">${esc(p.footy.player)}</div><div class="small">${esc(p.footy.club)}</div></div>
+      <p class="p yr">${esc(p.footy.why)}</p>`)] : []),
     S('lilac', `<div class="sumcard">
       <div class="full"><small>Friendzone Wrapped 2026</small><div class="title">${esc(p.name)}</div></div>
       <div><small>Messages</small><b>${fmt(p.count)} · #${p.rank}</b></div><div><small>Share of chat</small><b>${p.share}%</b></div>
       <div><small>Prime time</small><b>${hr(ph)} ${DOWS[pdw]}s</b></div><div><small>Biggest month</small><b>${MONTHS_L[pm]}</b></div>
       <div><small>Words</small><b>${fmt(p.words)}</b></div><div><small>Longest streak</small><b>${p.streak.days} days</b></div>
       <div class="full"><small>Days posted</small><b>${p.activeDays}</b></div>
-      <div class="full"><small>Your thing</small><b>${(sig || p.topSubject) ? esc((sig || p.topSubject).name) + ' ' + (sig || p.topSubject).emoji : '–'}</b></div>
-      <div class="full"><small>Your words</small><b>${p.signature.slice(0, 4).map(esc).join(' · ')}</b></div></div>
+      <div class="full"><small>Your thing</small><b>${(sig || p.topSubject) ? esc((sig || p.topSubject).name) + ' ' + (sig || p.topSubject).emoji : '–'}</b></div></div>
       <p class="small">Screenshot this and post it in the chat.</p>
       <a class="btn primary small" style="background:#121212;color:#cdf564" href="#/">See everyone's →</a>`),
   ];
