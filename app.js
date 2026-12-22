@@ -162,6 +162,12 @@ function groupSlides() {
       <div class="k">🍆 senders</div>
       <div class="list">${G.eggplant.by.slice(0, 3).map(([n, c]) => `<div class="li" style="font-size:15px">${esc(n)}<span class="v">${c}</span></div>`).join('')}</div>
       <p class="small">Peak FBM: ${G.fbm.peakDay.c} on ${G.fbm.peakDay.d}, the day Mark had to google what it meant. Most 🍆 in one message: ${esc(G.eggplant.record.n)}, ${G.eggplant.record.c} of them on ${G.eggplant.record.d}.${G.fbm.by[0][0] === G.eggplant.by[0][0] ? ` ${esc(G.fbm.by[0][0])} takes the double.` : ''}</p>`),
+    ...(G.norks ? [S('orange', `<div class="k">The Nork Report 🍈</div>${num(G.norks.c, 'big')}<div class="h">messages about norks</div>
+      <p class="p yr">Ahmad's official estimate was 69,000,000. We've checked, and it was slightly off. May was peak season, with ${G.norks.may} of the ${G.norks.c}.</p>
+      <div class="k">Top contributors</div>
+      <p class="p yr">${G.norks.by.map(([n, c]) => `${esc(n)} ${c}`).join(' · ')}</p>
+      <div class="k">New to the dictionary</div>
+      <div class="list">${G.norks.words.map(([w, n]) => `<div class="li" style="font-size:15px">${esc(w)}<span class="v">${esc(n)}</span></div>`).join('')}</div>`)] : []),
     S('freo', `<div class="k">The essayists</div><div class="h">Longest messages of the year</div>
       <div class="qlist">${G.longest.slice(0, 6).map(l => `<div class="q"><b>${esc(l.n)}</b> · ${l.wc} words · ${l.d}${l.s ? `<i>"${esc(l.s)}"</i>` : ''}</div>`).join('')}</div>`),
     S('navy', `<div class="k">The instigators</div><div class="h">Who breaks the silence</div>
